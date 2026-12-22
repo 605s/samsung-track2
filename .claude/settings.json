@@ -1,0 +1,54 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git status:*)",
+      "Bash(git diff:*)",
+      "Bash(git log:*)",
+      "Bash(git show:*)",
+      "Bash(git tag -l:*)",
+      "PowerShell(git status:*)",
+      "PowerShell(git diff:*)",
+      "PowerShell(git log:*)",
+      "PowerShell(git show:*)",
+      "Edit(notes/**)",
+      "Write(notes/**)"
+    ],
+    "ask": [
+      "Bash(git commit:*)",
+      "Bash(git tag:*)",
+      "Bash(git push:*)",
+      "PowerShell(git commit:*)",
+      "PowerShell(git tag:*)",
+      "PowerShell(git push:*)",
+      "Bash(*pip install*)",
+      "Bash(*kituv.py*)",
+      "Bash(*-m venv*)",
+      "PowerShell(*pip install*)",
+      "PowerShell(*kituv.py*)",
+      "PowerShell(*-m venv*)",
+      "Edit(requirements/**)",
+      "Edit(requirements.txt)",
+      "Edit(.claude/**)",
+      "Write(.claude/**)",
+      "Edit(harness/**)",
+      "Write(harness/**)"
+    ],
+    "deny": [
+      "Edit(tests/expected/**)",
+      "Write(tests/expected/**)",
+      "Edit(.venv/**)",
+      "Write(.venv/**)",
+      "Edit(../setup/**)",
+      "Write(../setup/**)",
+      "Bash(git reset --hard:*)",
+      "Bash(git clean:*)",
+      "Bash(git checkout -- :*)",
+      "Bash(*tests/expected*)",
+      "Bash(rm *bakerydemodb*)",
+      "PowerShell(git reset --hard:*)",
+      "PowerShell(git clean:*)",
+      "PowerShell(*tests\\expected*)",
+      "PowerShell(*tests/expected*)"
+    ]
+  }
+}
