@@ -19,24 +19,24 @@
 
 | 화면 | 보인 금액·문구 |
 |---|---|
-| 목록(식빵·하드빵)의 골드 회원가 | |
-| 상세 회원가 | |
-| 장바구니 단가 / 합계 | |
-| 주문 완료 금액 | |
-| 헤더 배너 문구 | |
+| 목록(식빵·하드빵)의 골드 회원가 | 3,910원 |
+| 상세 회원가 | 3,910원 |
+| 장바구니 단가 / 합계 | 3,920원 / 7,840원 |
+| 주문 완료 금액 | 7,820원 |
+| 헤더 배너 문구 | 「골드 회원 10% 할인」 |
 
-- 업무 규칙으로 계산한 회원가와 다른 화면:
+- 업무 규칙으로 계산한 회원가와 다른 화면: 장바구니 — 규칙대로면 단가 3,910원(4,350 × 90 ÷ 100 = 3,915 → 10원 미만 버림) · 합계 7,820원인데 3,920원 · 7,840원(반올림). 할인율을 15%로 덮어쓰면 설정 반영 화면 2/5(장바구니 · 주문 · 헤더 배너가 따라가지 않는다), 15%로 바꿀 곳 4곳(설정 1 + 화면 3)
 
 ### 원인 분석 추천안 — 2단계(원인 · 범위)에 분석이 끝나면 Claude가 채운다(내가 쓰기 확인 창에서 읽고 판단한다)
 
 「함께 영향받는 화면」 = 바꿀 코드를 함께 쓰는 다른 화면이다(예: 문제 1에서는 상품 상세의 별점 · 홈의 종류 메뉴).
 
-- 원인:
-- 추천 방법과 이유:
-- 수정 파일(이 파일만 수정 스킬이 고친다 — 경로만):
-- 건드리지 않을 파일:
-- 함께 영향받는 화면:
-- 영향 요약(한 문장 — 기능마다의 근거는 아래 「영향 범위」 표):
+- 원인: 골드 회원가 계산이 화면마다 따로 적혀 있고 장바구니 · 주문 · 배너는 설정을 읽지 않는다. 장바구니(`catalog/shop_views.py:70`)는 `정가 × 0.9`를 10원 단위 **반올림**(ROUND_HALF_UP) → 4,350 × 0.9 = 3,915 → 3,920원(× 2 = 7,840원). 상세(`catalog/shop_views.py:17-19`)는 설정 10%로 4,350 × 90 ÷ 100 = 3,915 → 10원 미만 버림 → 3,910원. 주문(`catalog/shop_views.py:92`)은 `0.9` 하드코딩 + 버림이라 지금은 3,910원 × 2 = 7,820원이지만 설정을 따르지 않고, 배너(`templates/partials/header_extra.html:11`)는 「10%」를 글자로 적었다. 설정 참조는 2곳(`catalog/shop_views.py:17` · `catalog/templatetags/member.py:16`)으로 나뉘어 있다 → 15%로 바꿀 곳 4곳(설정 1 + 장바구니 · 주문 · 배너 3).
+- 추천 방법과 이유: 공용 계산 모듈 하나(`catalog/pricing.py`)에 「등급의 할인율」(설정 `MEMBER_DISCOUNT_RATES`를 읽는 유일한 곳)과 「회원가 = 정가 × (100 − 할인율) ÷ 100, 10원 미만 버림」(정수 계산) 함수를 두고, 상세 · 장바구니 · 주문 뷰와 목록의 `member_price` 필터가 이 함수를 부르게 하며, 배너는 컨텍스트 프로세서가 넘기는 할인율로 그린다. 이유: 설정 참조 1곳 · 하드코딩 0곳(G2)이 되고 할인율을 바꾸면 다섯 화면이 함께 따라간다(G1). 10%에서 목록 · 상세 · 주문 값과 표시 형식은 그대로이고 장바구니만 규칙값 3,910원으로 바로잡힌다(C1). 각 뷰의 식만 상세처럼 맞추는 방법은 설정 참조가 4곳으로 늘고 뷰에 버림 규칙을 적어 제약 2를 어기므로 추천하지 않는다. 설정값(10%)은 바꾸지 않는다(제약 3).
+- 수정 파일(이 파일만 수정 스킬이 고친다 — 경로만): `catalog/pricing.py` · `catalog/shop_views.py` · `catalog/templatetags/member.py` · `catalog/context_processors.py` · `templates/partials/header_extra.html`
+- 건드리지 않을 파일: `bakery/settings.py`(할인율 설정값 — 제약 3) · `catalog/views.py` · `catalog/models.py` · `templates/base.html` · `templates/catalog/` 의 화면 템플릿(표시 형식 — 제약 4) · `catalog/templatetags/bakery_format.py` · `reservations/` · `templates/reservations/` · seed(`catalog/seeding.py` · `reservations/seeding.py`) · `bakery/diagnostics.py` · `harness/` · `docs/` · 테스트와 제공 테스트 도구
+- 함께 영향받는 화면: 헤더 배너 템플릿(`templates/partials/header_extra.html`)은 `templates/base.html:57`에서 모든 화면이 그린다 — 홈 · 상품 목록 · 상품 상세 · 장바구니 · 주문 완료와 픽업 예약 화면(`templates/reservations/new.html:1` · `templates/reservations/done.html:1`, 문제 3 화면)까지. 같은 템플릿의 회원 등급 선택 폼도 함께 바뀌는 파일 안에 있다. 컨텍스트 프로세서(`catalog/context_processors.py:member`)는 모든 화면에 등급 · 장바구니 개수를 넘긴다(`bakery/settings.py:43`). 상품 목록(문제 1 화면)의 골드 회원가 칸이 `member_price` 필터를 쓴다(`templates/catalog/product_list.html:22`). 상품 상세는 같은 뷰(`catalog/shop_views.py:product_detail`)가 문제 1의 별점 · 리뷰(`templates/catalog/product_detail.html:21`)와 재고 · 재료도 그린다 — 문제 1 기능(F-CATALOG-005 · 006)과 공유.
+- 영향 요약(한 문장 — 기능마다의 근거는 아래 「영향 범위」 표): 파일 5개(새 파일 1개 포함)를 바꾸면 상품 목록의 골드 회원가 칸, 상품 상세의 회원가(같은 화면의 별점 · 리뷰 포함), 장바구니의 단가 · 줄 금액 · 합계, 주문 완료의 단가 · 금액, 그리고 예약 화면까지 모든 화면의 헤더 배너 할인율 문구와 등급 선택이 영향을 받는다.
 - 자세한 분석: `notes/analysis-2.md`
 
 ## 지킬 기능 (회귀 테스트: 고치기 전후 모두 통과)
@@ -71,7 +71,17 @@
 
 | 바꿀 코드 (파일:함수) | 영향을 받는 기능 (어느 화면의 무엇) | 근거 (쓰는 곳 파일:줄) | 실행하는 테스트 |
 |---|---|---|---|
-| | | | |
+| `catalog/pricing.py:할인율 · 회원가 함수`(새 파일) | 다섯 화면의 회원가 · 할인율이 설정 한 곳에서 나온다 — 설정 참조 1곳 · 하드코딩 0곳 (G2), 15%로 바꾸면 다섯 화면이 따른다 (G1) | `bakery/settings.py:69` (설정) · 지금 설정을 읽는 곳 `catalog/shop_views.py:17` · `catalog/templatetags/member.py:16` | |
+| `catalog/templatetags/member.py:member_price` | 상품 목록(문제 1 화면)의 「골드 회원가」 칸 — 일반 등급엔 칸이 없고 골드는 버림 값 (P1, P2, G1) | `templates/catalog/product_list.html:2` (`{% load member %}`) · `templates/catalog/product_list.html:22` | |
+| `catalog/shop_views.py:product_detail` | 상품 상세의 「회원가」 — 일반은 정가만, 골드는 버림 값 (P1, P2, G1) | `catalog/urls.py:9` · `catalog/shop_views.py:17-19` · `templates/catalog/product_detail.html:9` | |
+| `catalog/shop_views.py:product_detail` | 상품 상세의 리뷰 별점 · 리뷰 목록 · 매장 재고 · 재료 — 문제 1 기능과 공유 (새 기능 — 문제 1 R5 · F-CATALOG-005) | `catalog/shop_views.py:24-26` · `templates/catalog/product_detail.html:14` · `templates/catalog/product_detail.html:18` · `templates/catalog/product_detail.html:21-22` | |
+| `catalog/shop_views.py:cart_view` | 장바구니의 단가가 상세 회원가와 같다 (C1, P2, G1) | `catalog/urls.py:11` · `catalog/shop_views.py:68-70` · `templates/catalog/cart.html:13` | |
+| `catalog/shop_views.py:cart_view` | 장바구니의 줄 금액 = 단가 × 수량, 합계 = 줄 금액의 합 · 일반 등급은 정가 (P3, P1, C1) | `catalog/shop_views.py:71-74` · `templates/catalog/cart.html:15` · `templates/catalog/cart.html:20` | |
+| `catalog/shop_views.py:order_create` | 주문 완료의 단가 · 줄 금액 · 주문 금액(저장된 주문 금액 포함) — 일반은 정가, 골드는 버림 값, 장바구니 합계와 같다 (P1, P2, P3, C1, G1) | `catalog/urls.py:13-14` · `catalog/shop_views.py:91-99` · `templates/catalog/order_complete.html:12` · `templates/catalog/order_complete.html:14` · `templates/catalog/order_complete.html:19` | |
+| `catalog/context_processors.py:member` | 헤더 배너의 할인율 = 실제 적용 할인율 (P4, G1) | `bakery/settings.py:43` (모든 화면에 컨텍스트 전달) · `templates/partials/header_extra.html:11` | |
+| `catalog/context_processors.py:member` | 모든 화면의 등급 표시 · 회원가 칸 노출 여부 · 장바구니 개수 (새 기능 — 공용, F-COMMON-001) | `catalog/context_processors.py:8-13` · `templates/catalog/product_list.html:14` · `templates/catalog/cart.html:5` | |
+| `templates/partials/header_extra.html` | 헤더 배너 「골드 회원 N% 할인」 — 홈 · 상품 목록 · 상품 상세 · 장바구니 · 주문 완료 · 픽업 예약(신청 · 완료) 모든 화면 (P4, G1, G2) | `templates/base.html:57` · `templates/catalog/home.html:1` · `templates/catalog/product_list.html:1` · `templates/catalog/product_detail.html:1` · `templates/catalog/cart.html:1` · `templates/catalog/order_complete.html:1` · `templates/reservations/new.html:1` · `templates/reservations/done.html:1` | |
+| `templates/partials/header_extra.html` | 머리글의 회원 등급 선택(일반 · 골드)과 적용 후 같은 화면으로 돌아오기 (새 기능) | `templates/partials/header_extra.html:2-10` · `catalog/urls.py:10` · `catalog/shop_views.py:31-37` | |
 
 ## 비교표 — 규칙으로 계산한 값과 지금 코드가 낸 값 (3단계에 테스트를 돌린 뒤 Claude가 채운다)
 

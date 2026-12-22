@@ -22,24 +22,24 @@
 
 | 경우 | 입력 | 규칙대로면 | 화면 결과 | 규칙과 같나 |
 |---|---|---|---|---|
-| 휴무 요일(월요일) 픽업 | 12-07(월) 11:00, 2개 | 휴무 안내로 거절 | | |
-| 휴무가 아닌 요일(일요일) 픽업 | 12-06(일) 11:00, 2개 | 예약 완료 | | |
-| 같은 날 다른 시각 — 한도를 넘는 수량 | 12-02 11:00에 10개가 있을 때 12:00에 3개 | 「남은 수량 2개」 안내로 거절 | | |
-| 같은 날 다른 시각 — 한도를 딱 채우는 수량 | 12-02 11:00에 10개가 있을 때 12:00에 2개 | 예약 완료 | | |
-| 다른 날의 예약은 세지 않는다 | 12-03 11:00에 10개가 있을 때 12-02 12:00에 10개 | 예약 완료 | | |
+| 휴무 요일(월요일) 픽업 | 12-07(월) 11:00, 2개 | 휴무 안내로 거절 | 「예약 완료: 확인 번호 P00001」 | 다름 |
+| 휴무가 아닌 요일(일요일) 픽업 | 12-06(일) 11:00, 2개 | 예약 완료 | 「선택한 날(월요일)은 본점 휴무일입니다.」 | 다름 |
+| 같은 날 다른 시각 — 한도를 넘는 수량 | 12-02 11:00에 10개가 있을 때 12:00에 3개 | 「남은 수량 2개」 안내로 거절 | 「예약 완료: 확인 번호 P00002」 | 다름 |
+| 같은 날 다른 시각 — 한도를 딱 채우는 수량 | 12-02 11:00에 10개가 있을 때 12:00에 2개 | 예약 완료 | 「예약 완료: 확인 번호 P00002」 | 같음 |
+| 다른 날의 예약은 세지 않는다 | 12-03 11:00에 10개가 있을 때 12-02 12:00에 10개 | 예약 완료 | 「예약 완료: 확인 번호 P00002」 | 같음 |
 
-- 규칙과 다른 경우:
+- 규칙과 다른 경우: 월요일 예약 완료 · 일요일 거절(「월요일」 휴무로 안내) · 같은 날 다른 시각의 한도 초과(10 + 3 > 12) 예약 완료 — 규칙과 같은 경우 2/5
 
 ### 원인 분석 추천안 — 2단계(원인 · 범위)에 분석이 끝나면 Claude가 채운다(내가 쓰기 확인 창에서 읽고 판단한다)
 
 「함께 영향받는 화면」 = 바꿀 코드를 함께 쓰는 다른 화면이다(예: 문제 1에서는 상품 상세의 별점 · 홈의 종류 메뉴).
 
-- 원인:
-- 추천 방법과 이유:
-- 수정 파일(이 파일만 수정 스킬이 고친다 — 경로만):
-- 건드리지 않을 파일:
-- 함께 영향받는 화면:
-- 영향 요약(한 문장 — 기능마다의 근거는 아래 「영향 범위」 표):
+- 원인: 두 증상은 서로 다른 원인 두 곳이다(같은 함수 `reservation_new` 안). ① 휴무 요일 — `reservations/views.py:51`이 픽업 날짜의 요일을 `strftime("%w")`(0=일요일 … 6=토요일)로 구해, 0=월요일 … 6=일요일 규약인 `closed_weekday`(`reservations/models.py:9,14` · `reservations/seeding.py:11`)와 비교한다. 본점 휴무 0과 같아지는 날은 일요일(%w=0)이라 일요일이 거절되고, 안내는 설정값으로 요일 이름을 찍어(`views.py:52` `WEEKDAYS[0]`) 「(월요일)」로 나온다. 월요일은 %w=1 ≠ 0이라 통과해 예약 완료(P00001). ② 하루 한도 — `reservations/views.py:66`이 그날 합계를 `pickup_at=pickup_at`(픽업 시각이 정확히 같은 예약)으로만 더한다. 12-02 11:00의 10개는 12:00 예약의 합계에 들어가지 않아 already = 0, 0 + 3 ≤ 12로 통과해 예약 완료(P00002) — 시각만 바꾸면 11:00 10개 + 12:00 10개 = 20개까지 받아진다.
+- 추천 방법과 이유: `reservations/views.py`의 두 줄만 고친다 — 51줄의 요일을 `pickup_date.weekday()`(0=월요일, 설정 규약과 같다)로, 66줄의 합계 조건을 정확한 시각 대신 그 픽업 날짜(서울 시각 기준 하루, 예: `pickup_at__date=pickup_date` — USE_TZ라 Asia/Seoul로 바꿔 비교한다)로 바꾼다. 판단 순서(47~70줄 if/elif 사슬) · 안내 문구 · 설정 숫자 · 저장과 알림(78~83줄)은 그대로 두므로 제약 1 · 2 · 3을 지키고, 바꾸는 파일이 하나다. 휴무 규약(0=월)을 %w에 맞춰 데이터 쪽을 바꾸는 방법은 seed · 모델 표시(`models.py:18`) · 예약 현황(`status.py:30`)까지 바뀌고 seed는 고치지 않는 파일이라 추천하지 않는다. 주의: 한도 합계는 UTC 날짜가 아니라 서울 날짜로 묶어야 한다(08:00 서울 = UTC 전날, `status.py:19`).
+- 수정 파일(이 파일만 수정 스킬이 고친다 — 경로만): reservations/views.py
+- 건드리지 않을 파일: reservations/models.py · reservations/status.py · reservations/seeding.py · templates/reservations/new.html · templates/reservations/done.html · templates/reservations/_status.html · bakery/settings.py(RESERVATION_* 숫자) · catalog/ 전체(요청 1 · 2) · templates/base.html · harness/ · reservations/tests/flow.py
+- 함께 영향받는 화면: 다른 화면은 없다 — `reservation_new`는 `reservations/urls.py:8` 한 곳에서만 쓰인다. 같은 뷰가 그리는 예약 완료 화면(`templates/reservations/done.html`, `views.py:84`)과 두 화면 아래 「예약 현황」 표(`status.py:daily_status`, 코드는 그대로 — 받아지는 예약이 달라져 표의 합계와 「한도 초과」 표시가 달라진다)
+- 영향 요약(한 문장 — 기능마다의 근거는 아래 「영향 범위」 표): 파일 1개(`reservations/views.py`)를 바꾸면 픽업 예약 화면의 휴무 요일 판단 · 하루 한도 판단과, 같은 판단 사슬을 지나는 영업시간 · 2시간 규칙 · 안내 우선순위 · 예약 저장과 매장 알림이 영향을 받는다.
 - 자세한 분석: `notes/analysis-3.md`
 
 ## 지킬 기능 (회귀 테스트: 고치기 전후 모두 통과)
@@ -77,7 +77,14 @@
 
 | 바꿀 코드 (파일:함수) | 영향을 받는 기능 (어느 화면의 무엇) | 근거 (쓰는 곳 파일:줄) | 실행하는 테스트 |
 |---|---|---|---|
-| | | | |
+| `reservations/views.py:reservation_new` — 휴무 요일 판단(51줄) | 픽업 예약 화면에서 휴무 요일 픽업은 휴무 안내로 거절하고, 휴무가 아닌 요일(일요일 포함)은 받는다 (C1) | `reservations/views.py:51-52` · 규약 `reservations/models.py:9,14` · `reservations/seeding.py:11` · 호출 `reservations/urls.py:8` | |
+| `reservations/views.py:reservation_new` — 휴무 요일 판단(51줄) | 픽업 예약 화면에서 휴무가 아닌 날의 픽업 시각을 영업시간 안, 마감 30분 전까지만 받는 부분 — 휴무 판단 다음 else에서만 실행된다 (RP2) | `reservations/views.py:53-59` | |
+| `reservations/views.py:reservation_new` — 휴무 요일 판단(51줄) | 픽업 예약 화면에서 지금부터 2시간 뒤부터만 받는 부분 — 같은 else 안 (RP3) | `reservations/views.py:60-61` | |
+| `reservations/views.py:reservation_new` — 규칙 판단 사슬(47~70줄) | 픽업 예약 화면에서 여러 규칙을 함께 어기면 수량 → 날짜 범위 → 휴무 → 영업시간 → 2시간 → 한도 순서로 안내 하나만 보이는 부분 (PRIO) | `reservations/views.py:46-70` (if/elif 순서) · 표시 `templates/reservations/new.html:5` | |
+| `reservations/views.py:reservation_new` — 규칙 판단 사슬(47~50줄, 휴무 앞) | 픽업 예약 화면에서 한 번에 1~10개만 받는 부분과 오늘부터 7일 이내만 받는 부분 — 휴무 판단보다 먼저라 순서가 그대로여야 한다 (RP5 · RP4) | `reservations/views.py:47-50` | |
+| `reservations/views.py:reservation_new` — 하루 한도 합계(63~70줄) | 픽업 예약 화면에서 그날 같은 매장 · 상품 예약 합계 + 이번 수량이 하루 한도를 넘으면 남은 수량을 안내하고 거절하는 부분 — 같은 시각에 몰린 예약 (RP6) · 시각이 다른 같은 날 예약 (C2) | `reservations/views.py:63-70` · 한도 `reservations/models.py:21-26` · `bakery/settings.py:76` | |
+| `reservations/views.py:reservation_new` — 판단 뒤 저장과 알림(72~84줄) | 규칙을 모두 지킨 예약은 받아 예약 1건과 매장 알림 1건을 저장하고 「예약 완료: 확인 번호 …」를 보여 주며, 거절이면 아무것도 저장하지 않는 부분 (OK) | `reservations/views.py:72-84` · `templates/reservations/done.html:5` | |
+| `reservations/views.py:reservation_new` — 받아지는 예약이 달라짐(코드는 안 바뀜) | 픽업 예약 · 예약 완료 화면 아래 「예약 현황」 표의 날짜별 합계와 「한도 초과」 표시 (새 기능) | `reservations/views.py:26,38,74,84` → `reservations/status.py:15-40` · `templates/reservations/_status.html:12` | |
 
 ## 비교표 — 규칙으로 계산한 값과 지금 코드가 낸 값 (3단계에 테스트를 돌린 뒤 Claude가 채운다)
 
