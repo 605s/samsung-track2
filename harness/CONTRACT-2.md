@@ -45,18 +45,18 @@
 
 | 번호 | 지킬 기능 (사람이 읽는 이름) | 확인할 화면과 입력 | 규칙으로 계산한 금액·문구 (식) |
 |---|---|---|---|
-| P1 | 일반 등급에는 모든 화면에서 정가가 보인다 | | |
-| P2 | 골드 회원가는 정가에서 할인율만큼 깎고 10원 미만을 버린 값이다 | | |
-| P3 | 줄 금액은 단가 × 수량이고, 합계는 줄 금액을 더한 값이다 | | |
-| P4 | 헤더 배너의 할인율은 실제로 적용하는 할인율과 같다 | | |
+| P1 | 일반 등급에는 모든 화면에서 정가가 보인다 | 목록 · 상세 · 장바구니 · 주문 완료 · 헤더 배너. ① 일반, 정가 4,350원 상품 1개 ② 같은 상품을 골드로(대조) ③ 일반, 정가 2,995원 상품 3개 | ① 4,350원(일반 할인율 0% → 정가 그대로), 배너 없음 ② 4,350 × 90 ÷ 100 = 3,915 → 3,910원(목록 · 상세 · 주문 — 장바구니는 C1) ③ 단가 2,995원 · 줄 금액 2,995 × 3 = 8,985원 · 합계 · 주문 금액 8,985원 · 배너 없음 |
+| P2 | 골드 회원가는 정가에서 할인율만큼 깎고 10원 미만을 버린 값이다 | 골드, 목록 · 상세 · 장바구니 · 주문 완료의 단가. 정가 4,350원(버릴 끝자리 있음) · 5,000원(없음) | 4,350 × 90 ÷ 100 = 3,915 → 3,910원(목록 · 상세 · 주문 — 이 상품의 장바구니는 C1) / 5,000 × 90 ÷ 100 = 4,500 → 4,500원(목록 · 상세 · 장바구니 · 주문) |
+| P3 | 줄 금액은 단가 × 수량이고, 합계는 줄 금액을 더한 값이다 | 골드 주문 완료 화면. ① 정가 4,350원(회원가 3,910원) 2개 ② ① + 정가 5,000원(회원가 4,500원) 1개 | ① 줄 금액 3,910 × 2 = 7,820원 · 주문 금액 7,820원 ② 줄 금액 7,820원 · 4,500 × 1 = 4,500원, 주문 금액 7,820 + 4,500 = 12,320원 (장바구니의 줄 금액 · 합계는 P1 ③과 C1이 본다) |
+| P4 | 헤더 배너의 할인율은 실제로 적용하는 할인율과 같다 | 골드, 할인율 설정 10%(지금 값), 상세 화면의 헤더 배너와 회원가. 정가 4,350원 | 「골드 회원 10% 할인」 · 같은 화면 회원가 4,350 × 90 ÷ 100 = 3,915 → 3,910원 |
 
 ## 재현 테스트 (1단계의 문제를 재현: 고치기 전에는 실패가 정상, 고친 뒤 통과)
 
 | 번호 | 문제 (한 줄) | 확인할 화면과 입력 | 통과 조건 |
 |---|---|---|---|
-| C1 | 장바구니 단가도 상세 화면의 회원가와 같다 | | 골드, 호두 깜빠뉴 2개: 장바구니 단가 = 상세 회원가, 장바구니 합계 = 주문 금액 |
-| G1 | 할인율 설정만 바꾸면 다섯 화면이 모두 따라간다 | | 테스트 안에서만 할인율을 15%로 덮어쓰고(`override_settings`) `follow_report()`로 다섯 곳 모두 따름(5/5) |
-| G2 | 할인율은 설정 한 곳에서만 읽고, 화면 코드에 숫자를 적지 않는다 | | `source_report()`: 설정 참조 1곳, 하드코딩 0곳 |
+| C1 | 장바구니 단가도 상세 화면의 회원가와 같다 | 골드, 정가 4,350원(호두 깜빠뉴) 2개: 상세 → 장바구니 → 주문 완료. 규칙값 단가 4,350 × 90 ÷ 100 = 3,915 → 3,910원, 줄 금액 · 합계 3,910 × 2 = 7,820원 | 골드, 호두 깜빠뉴 2개: 장바구니 단가 = 상세 회원가, 장바구니 합계 = 주문 금액 |
+| G1 | 할인율 설정만 바꾸면 다섯 화면이 모두 따라간다 | 골드, 정가 4,350원 2개, 테스트 안에서만 골드 15%: 목록 · 상세 · 장바구니 · 주문 단가는 4,350 × 85 ÷ 100 = 3,697.5 → 3,690원, 헤더 배너는 「골드 회원 15% 할인」 | 테스트 안에서만 할인율을 15%로 덮어쓰고(`override_settings`) `follow_report()`로 다섯 곳 모두 따름(5/5) |
+| G2 | 할인율은 설정 한 곳에서만 읽고, 화면 코드에 숫자를 적지 않는다 | 앱 코드 `catalog/` 의 `.py` · `templates/` 의 `.html`(tests · migrations 제외): `MEMBER_DISCOUNT_RATES` 접근 줄과 `0.9` · `10%` 글자 | `source_report()`: 설정 참조 1곳, 하드코딩 0곳 |
 
 - C1은 지금 틀린 **알려진 버그**다. 지금 화면의 장바구니 단가를 정답으로 옮겨 적지 않는다.
 - 설정 참조 = 앱 코드가 할인율 설정 `MEMBER_DISCOUNT_RATES`에 접근하는 곳이다. 하드코딩 = 앱 코드(`catalog/`의 `.py`, `templates/`의 `.html`)에 할인 숫자나 문구(`0.9`, `10%` 등)를 직접 적은 곳이다.
@@ -71,17 +71,17 @@
 
 | 바꿀 코드 (파일:함수) | 영향을 받는 기능 (어느 화면의 무엇) | 근거 (쓰는 곳 파일:줄) | 실행하는 테스트 |
 |---|---|---|---|
-| `catalog/pricing.py:할인율 · 회원가 함수`(새 파일) | 다섯 화면의 회원가 · 할인율이 설정 한 곳에서 나온다 — 설정 참조 1곳 · 하드코딩 0곳 (G2), 15%로 바꾸면 다섯 화면이 따른다 (G1) | `bakery/settings.py:69` (설정) · 지금 설정을 읽는 곳 `catalog/shop_views.py:17` · `catalog/templatetags/member.py:16` | |
-| `catalog/templatetags/member.py:member_price` | 상품 목록(문제 1 화면)의 「골드 회원가」 칸 — 일반 등급엔 칸이 없고 골드는 버림 값 (P1, P2, G1) | `templates/catalog/product_list.html:2` (`{% load member %}`) · `templates/catalog/product_list.html:22` | |
-| `catalog/shop_views.py:product_detail` | 상품 상세의 「회원가」 — 일반은 정가만, 골드는 버림 값 (P1, P2, G1) | `catalog/urls.py:9` · `catalog/shop_views.py:17-19` · `templates/catalog/product_detail.html:9` | |
-| `catalog/shop_views.py:product_detail` | 상품 상세의 리뷰 별점 · 리뷰 목록 · 매장 재고 · 재료 — 문제 1 기능과 공유 (새 기능 — 문제 1 R5 · F-CATALOG-005) | `catalog/shop_views.py:24-26` · `templates/catalog/product_detail.html:14` · `templates/catalog/product_detail.html:18` · `templates/catalog/product_detail.html:21-22` | |
-| `catalog/shop_views.py:cart_view` | 장바구니의 단가가 상세 회원가와 같다 (C1, P2, G1) | `catalog/urls.py:11` · `catalog/shop_views.py:68-70` · `templates/catalog/cart.html:13` | |
-| `catalog/shop_views.py:cart_view` | 장바구니의 줄 금액 = 단가 × 수량, 합계 = 줄 금액의 합 · 일반 등급은 정가 (P3, P1, C1) | `catalog/shop_views.py:71-74` · `templates/catalog/cart.html:15` · `templates/catalog/cart.html:20` | |
-| `catalog/shop_views.py:order_create` | 주문 완료의 단가 · 줄 금액 · 주문 금액(저장된 주문 금액 포함) — 일반은 정가, 골드는 버림 값, 장바구니 합계와 같다 (P1, P2, P3, C1, G1) | `catalog/urls.py:13-14` · `catalog/shop_views.py:91-99` · `templates/catalog/order_complete.html:12` · `templates/catalog/order_complete.html:14` · `templates/catalog/order_complete.html:19` | |
-| `catalog/context_processors.py:member` | 헤더 배너의 할인율 = 실제 적용 할인율 (P4, G1) | `bakery/settings.py:43` (모든 화면에 컨텍스트 전달) · `templates/partials/header_extra.html:11` | |
-| `catalog/context_processors.py:member` | 모든 화면의 등급 표시 · 회원가 칸 노출 여부 · 장바구니 개수 (새 기능 — 공용, F-COMMON-001) | `catalog/context_processors.py:8-13` · `templates/catalog/product_list.html:14` · `templates/catalog/cart.html:5` | |
-| `templates/partials/header_extra.html` | 헤더 배너 「골드 회원 N% 할인」 — 홈 · 상품 목록 · 상품 상세 · 장바구니 · 주문 완료 · 픽업 예약(신청 · 완료) 모든 화면 (P4, G1, G2) | `templates/base.html:57` · `templates/catalog/home.html:1` · `templates/catalog/product_list.html:1` · `templates/catalog/product_detail.html:1` · `templates/catalog/cart.html:1` · `templates/catalog/order_complete.html:1` · `templates/reservations/new.html:1` · `templates/reservations/done.html:1` | |
-| `templates/partials/header_extra.html` | 머리글의 회원 등급 선택(일반 · 골드)과 적용 후 같은 화면으로 돌아오기 (새 기능) | `templates/partials/header_extra.html:2-10` · `catalog/urls.py:10` · `catalog/shop_views.py:31-37` | |
+| `catalog/pricing.py:할인율 · 회원가 함수`(새 파일) | 다섯 화면의 회원가 · 할인율이 설정 한 곳에서 나온다 — 설정 참조 1곳 · 하드코딩 0곳 (G2), 15%로 바꾸면 다섯 화면이 따른다 (G1) | `bakery/settings.py:69` (설정) · 지금 설정을 읽는 곳 `catalog/shop_views.py:17` · `catalog/templatetags/member.py:16` | G1 · G2 |
+| `catalog/templatetags/member.py:member_price` | 상품 목록(문제 1 화면)의 「골드 회원가」 칸 — 일반 등급엔 칸이 없고 골드는 버림 값 (P1, P2, G1) | `templates/catalog/product_list.html:2` (`{% load member %}`) · `templates/catalog/product_list.html:22` | P1 · P2 · G1 |
+| `catalog/shop_views.py:product_detail` | 상품 상세의 「회원가」 — 일반은 정가만, 골드는 버림 값 (P1, P2, G1) | `catalog/urls.py:9` · `catalog/shop_views.py:17-19` · `templates/catalog/product_detail.html:9` | P1 · P2 · P4 · C1 · G1 |
+| `catalog/shop_views.py:product_detail` | 상품 상세의 리뷰 별점 · 리뷰 목록 · 매장 재고 · 재료 — 문제 1 기능과 공유 (새 기능 — 문제 1 R5 · F-CATALOG-005) | `catalog/shop_views.py:24-26` · `templates/catalog/product_detail.html:14` · `templates/catalog/product_detail.html:18` · `templates/catalog/product_detail.html:21-22` | 문제 2 테스트 없음(문제 1 테스트가 지킨다 — test_r5_rating_in_detail, T-CATALOG-005-FUNC-002). 문제 2의 P1 · P2 · P4 · C1 · G1도 같은 뷰로 상세 화면을 열지만 별점 글자는 보지 않는다 |
+| `catalog/shop_views.py:cart_view` | 장바구니의 단가가 상세 회원가와 같다 (C1, P2, G1) | `catalog/urls.py:11` · `catalog/shop_views.py:68-70` · `templates/catalog/cart.html:13` | C1 · P2 · G1 |
+| `catalog/shop_views.py:cart_view` | 장바구니의 줄 금액 = 단가 × 수량, 합계 = 줄 금액의 합 · 일반 등급은 정가 (P3, P1, C1) | `catalog/shop_views.py:71-74` · `templates/catalog/cart.html:15` · `templates/catalog/cart.html:20` | P1 · C1 (장바구니의 줄 금액 · 합계는 P1의 일반 2,995원 × 3과 C1의 골드 2개가 본다 — P3는 주문 완료 화면) |
+| `catalog/shop_views.py:order_create` | 주문 완료의 단가 · 줄 금액 · 주문 금액(저장된 주문 금액 포함) — 일반은 정가, 골드는 버림 값, 장바구니 합계와 같다 (P1, P2, P3, C1, G1) | `catalog/urls.py:13-14` · `catalog/shop_views.py:91-99` · `templates/catalog/order_complete.html:12` · `templates/catalog/order_complete.html:14` · `templates/catalog/order_complete.html:19` | P1 · P2 · P3 · C1 · G1 |
+| `catalog/context_processors.py:member` | 헤더 배너의 할인율 = 실제 적용 할인율 (P4, G1) | `bakery/settings.py:43` (모든 화면에 컨텍스트 전달) · `templates/partials/header_extra.html:11` | P4 · G1 |
+| `catalog/context_processors.py:member` | 모든 화면의 등급 표시 · 회원가 칸 노출 여부 · 장바구니 개수 (새 기능 — 공용, F-COMMON-001) | `catalog/context_processors.py:8-13` · `templates/catalog/product_list.html:14` · `templates/catalog/cart.html:5` | P1 · P4 (등급에 따른 회원가 칸 · 배너 노출은 P1의 일반 등급 · P4의 골드가 본다. 장바구니 개수 글자를 확인하는 테스트는 없다 — 공용이라 모든 화면 테스트와 test_pages_open이 실행만 한다) |
+| `templates/partials/header_extra.html` | 헤더 배너 「골드 회원 N% 할인」 — 홈 · 상품 목록 · 상품 상세 · 장바구니 · 주문 완료 · 픽업 예약(신청 · 완료) 모든 화면 (P4, G1, G2) | `templates/base.html:57` · `templates/catalog/home.html:1` · `templates/catalog/product_list.html:1` · `templates/catalog/product_detail.html:1` · `templates/catalog/cart.html:1` · `templates/catalog/order_complete.html:1` · `templates/reservations/new.html:1` · `templates/reservations/done.html:1` | P1 · P4 · G1 · G2 (P1은 일반 등급에 배너가 없음을 본다. 예약 화면의 배너는 문제 3 테스트가 화면을 열 때 실행만 한다) |
+| `templates/partials/header_extra.html` | 머리글의 회원 등급 선택(일반 · 골드)과 적용 후 같은 화면으로 돌아오기 (새 기능) | `templates/partials/header_extra.html:2-10` · `catalog/urls.py:10` · `catalog/shop_views.py:31-37` | P1 · P2 · P3 · P4 · C1 · G1 (모든 테스트가 제공 도구 `set_tier`로 등급을 골라 302 이동을 확인한다. 돌아오는 곳이 「같은 화면」인지 따로 보는 테스트는 없다) |
 
 ## 비교표 — 규칙으로 계산한 값과 지금 코드가 낸 값 (3단계에 테스트를 돌린 뒤 Claude가 채운다)
 
@@ -89,13 +89,13 @@
 
 | 번호 | 규칙으로 계산한 값 | 지금 코드가 낸 값 | 같나 | 뜻 |
 |---|---|---|---|---|
-| P1 | | | | |
-| P2 | | | | |
-| P3 | | | | |
-| P4 | | | | |
-| C1 | | | | |
-| G1 | | | | |
-| G2 | | | | |
+| P1 | 일반 4,350원 1개 → 목록 · 상세 · 장바구니 · 주문 4,350원, 배너 없음 / 골드 → 3,910원(목록 · 상세 · 주문) / 일반 2,995원 3개 → 단가 2,995원 · 줄 금액 · 합계 · 주문 금액 8,985원, 배너 없음 | 같은 값(회귀 통과) | 같다 | 지킬 기능 — 지금 코드도 규칙을 지킨다 |
+| P2 | 골드 4,350원 → 3,910원(목록 · 상세 · 주문) / 5,000원 → 4,500원(목록 · 상세 · 장바구니 · 주문) | 같은 값(회귀 통과) | 같다 | 지킬 기능 — 지금 코드도 규칙을 지킨다 |
+| P3 | 골드 주문 3,910원 × 2 → 줄 금액 7,820원 · 주문 금액 7,820원 / + 4,500원 × 1 → 주문 금액 12,320원 | 같은 값(회귀 통과) | 같다 | 지킬 기능 — 지금 코드도 규칙을 지킨다 |
+| P4 | 「골드 회원 10% 할인」 · 상세 회원가 3,910원 | 「골드 회원 10% 할인」 · 3,910원(회귀 통과) | 같다 | 지킬 기능 — 지금 코드도 규칙을 지킨다 |
+| C1 | 장바구니 단가 3,910원 = 상세 회원가 3,910원, 장바구니 합계 7,820원 = 주문 금액 7,820원 | 장바구니 단가 3,920원 · 상세 회원가 3,910원, 장바구니 합계 7,840원 · 주문 금액 7,820원 | 다르다 | 이번에 고칠 문제(장바구니가 반올림한다) |
+| G1 | 15%: 목록 · 상세 · 장바구니 · 주문 3,690원, 배너 「골드 회원 15% 할인」 → 설정 반영 화면 5/5 | 설정 반영 화면 2/5 — 목록 O, 상세 O, 장바구니 X(3,920원), 주문 X(3,910원), 헤더 배너 X(골드 회원 10% 할인) | 다르다 | 이번에 고칠 문제(장바구니 · 주문 · 배너가 설정을 따르지 않는다) |
+| G2 | 설정 참조 1곳 · 하드코딩 0곳 | 설정 참조 2곳(`catalog/shop_views.py:17` · `catalog/templatetags/member.py:16`) · 하드코딩 3곳(`catalog/shop_views.py:70` · `catalog/shop_views.py:92` · `templates/partials/header_extra.html:11`) | 다르다 | 이번에 고칠 문제(계산과 숫자가 화면마다 흩어져 있다) |
 
 ## 테스트 작성 규칙
 
