@@ -1,0 +1,1193 @@
+{
+ "/": {
+  "status": 200,
+  "texts": [
+   "The Wagtail Bakery",
+   "Toggle navigation",
+   "Breads",
+   "Locations",
+   "Blog",
+   "Gallery",
+   "Contact Us",
+   "About",
+   "Welcome to the Wagtail Bakery!",
+   "A sample site designed to demonstrate the capabilities of the Wagtail Content Management System.",
+   "Learn more about Wagtail",
+   "Our most excellent bread",
+   "There's a lot that we can say about our bread but frankly we think you need to taste it to believe it. Crafted from lines of Python, Django and the old staples of HTML, CSS and JS we think you'll love what we're baking. With our demonstrations across our fair Island you're never far from a treat. Come visit us whenever you're nearby.",
+   "Breads",
+   "Anadama",
+   "Anpan",
+   "Appam",
+   "Arepa",
+   "Bread",
+   "is a",
+   "staple food",
+   "prepared from a",
+   "dough",
+   "of",
+   "flour",
+   "and",
+   "water",
+   ", usually by",
+   "baking",
+   ". Throughout recorded history it has been popular around the world and is one of the oldest artificial foods, having been of importance since the dawn of",
+   "agriculture",
+   ".",
+   "Proportions of types of flour and other ingredients vary widely, as do modes of preparation. As a result, types, shapes, sizes, and textures of breads differ around the world. Bread may be",
+   "leavened",
+   "by processes such as reliance on naturally occurring",
+   "sourdough",
+   "microbes, chemicals, industrially produced yeast, or high-pressure aeration. Some bread is cooked before it can leaven, including for traditional or religious reasons. Non-cereal ingredients such as fruits, nuts and fats may be included. Commercial bread commonly contains additives to improve flavor, texture, color, shelf life, and ease of manufacturing.",
+   "Locations",
+   "Hof",
+   "Pie gingerbread cake caramels chocolate cake tiramisu wafer. Gummi bears chupa chups chocolate. Topping chupa …",
+   "Reykjavik",
+   "Ice cream pie tiramisu carrot cake pie macaroon brownie wafer. Cupcake cookie cotton candy jelly-o …",
+   "Vik",
+   "Chocolate bar tiramisu toffee. Topping pie powder candy canes jujubes liquorice. Apple pie muffin marshmallow …",
+   "Blog",
+   "Tracking Wild Yeast",
+   "Bread and Circuses",
+   "The Great Icelandic Baking Show",
+   "The Joy of (Baking) Soda",
+   "The Greatest Thing Since Sliced Bread",
+   "Desserts with Benefits",
+   "Copyright",
+   "The Wagtail Bakery",
+   ", 2019. All rights reserved.",
+   "\"If you read a lot you're well read / If you eat a lot you're well bread.\""
+  ],
+  "links": [
+   [
+    "The Wagtail Bakery",
+    "/"
+   ],
+   [
+    "Breads",
+    "/breads/"
+   ],
+   [
+    "Locations",
+    "/locations/"
+   ],
+   [
+    "Blog",
+    "/blog/"
+   ],
+   [
+    "Gallery",
+    "/gallery/"
+   ],
+   [
+    "Contact Us",
+    "/contact-us/"
+   ],
+   [
+    "About",
+    "/about/"
+   ],
+   [
+    "Learn more about Wagtail",
+    "/about/"
+   ],
+   [
+    "",
+    "/breads/anadama-bread/"
+   ],
+   [
+    "Anadama",
+    "/breads/anadama-bread/"
+   ],
+   [
+    "",
+    "/breads/anpan/"
+   ],
+   [
+    "Anpan",
+    "/breads/anpan/"
+   ],
+   [
+    "",
+    "/breads/appam-hoppers/"
+   ],
+   [
+    "Appam",
+    "/breads/appam-hoppers/"
+   ],
+   [
+    "",
+    "/breads/arepa/"
+   ],
+   [
+    "Arepa",
+    "/breads/arepa/"
+   ],
+   [
+    "",
+    "/locations/new-york/"
+   ],
+   [
+    "Hof",
+    "/locations/new-york/"
+   ],
+   [
+    "",
+    "/locations/reykjavik/"
+   ],
+   [
+    "Reykjavik",
+    "/locations/reykjavik/"
+   ],
+   [
+    "",
+    "/locations/london/"
+   ],
+   [
+    "Vik",
+    "/locations/london/"
+   ],
+   [
+    "Tracking Wild Yeast",
+    "/blog/wild-yeast/"
+   ],
+   [
+    "Bread and Circuses",
+    "/blog/bread-circuses/"
+   ],
+   [
+    "The Great Icelandic Baking Show",
+    "/blog/icelandic-baking/"
+   ],
+   [
+    "The Joy of (Baking) Soda",
+    "/blog/joy-baking-soda/"
+   ],
+   [
+    "The Greatest Thing Since Sliced Bread",
+    "/blog/sliced-bread/"
+   ],
+   [
+    "Desserts with Benefits",
+    "/blog/desserts-benefits/"
+   ]
+  ]
+ },
+ "/blog/": {
+  "status": 200,
+  "texts": [
+   "The Wagtail Bakery",
+   "Toggle navigation",
+   "Breads",
+   "Locations",
+   "Blog",
+   "Gallery",
+   "Contact Us",
+   "About",
+   "Home",
+   "Blog",
+   "Blog",
+   "Welcome to our blog",
+   "baking",
+   "dessert",
+   "fermentation",
+   "fire",
+   "grain",
+   "sandwich",
+   "soda",
+   "yeast",
+   "The Great Icelandic Baking Show",
+   "Nordic bread culture has existed in Denmark, Finland, Norway, and Sweden from prehistoric time through …",
+   "March 21, 2019 by Lightnin' Hopkins",
+   "Desserts with Benefits",
+   "A Boston cream pie is a yellow butter cake that is filled with custard or …",
+   "Feb. 24, 2019 by Olivia Ava",
+   "Bread and Circuses",
+   "Baking is a method of cooking food that uses prolonged dry heat, normally in an …",
+   "Feb. 14, 2019 by Olivia Ava",
+   "The Joy of (Baking) Soda",
+   "During the early years of European settlement of the Americas, settlers and some groups of …",
+   "Feb. 8, 2019 by Lightnin' Hopkins, Roberta Johnson",
+   "The Greatest Thing Since Sliced Bread",
+   "Sandwich bread (also referred to as sandwich loaf) is bread that is prepared specifically to …",
+   "Feb. 2, 2019 by Roberta Johnson, Lightnin' Hopkins",
+   "Tracking Wild Yeast",
+   "Yeasts, with their single-celled growth habit, can be contrasted with molds, which grow hyphae. Fungal …",
+   "Jan. 12, 2019 by Roberta Johnson",
+   "Copyright",
+   "The Wagtail Bakery",
+   ", 2019. All rights reserved.",
+   "\"If you read a lot you're well read / If you eat a lot you're well bread.\""
+  ],
+  "links": [
+   [
+    "The Wagtail Bakery",
+    "/"
+   ],
+   [
+    "Breads",
+    "/breads/"
+   ],
+   [
+    "Locations",
+    "/locations/"
+   ],
+   [
+    "Blog",
+    "/blog/"
+   ],
+   [
+    "Gallery",
+    "/gallery/"
+   ],
+   [
+    "Contact Us",
+    "/contact-us/"
+   ],
+   [
+    "About",
+    "/about/"
+   ],
+   [
+    "Home",
+    "/"
+   ],
+   [
+    "baking",
+    "/blog/tags/baking"
+   ],
+   [
+    "dessert",
+    "/blog/tags/dessert"
+   ],
+   [
+    "fermentation",
+    "/blog/tags/fermentation"
+   ],
+   [
+    "fire",
+    "/blog/tags/fire"
+   ],
+   [
+    "grain",
+    "/blog/tags/grain"
+   ],
+   [
+    "sandwich",
+    "/blog/tags/sandwich"
+   ],
+   [
+    "soda",
+    "/blog/tags/soda"
+   ],
+   [
+    "yeast",
+    "/blog/tags/yeast"
+   ],
+   [
+    "The Great Icelandic Baking Show Nordic bread culture has existed in Denmark, Finland, Norway, and Sweden from prehistoric time through … March 21, 2019 by Lightnin' Hopkins",
+    "/blog/icelandic-baking/"
+   ],
+   [
+    "Desserts with Benefits A Boston cream pie is a yellow butter cake that is filled with custard or … Feb. 24, 2019 by Olivia Ava",
+    "/blog/desserts-benefits/"
+   ],
+   [
+    "Bread and Circuses Baking is a method of cooking food that uses prolonged dry heat, normally in an … Feb. 14, 2019 by Olivia Ava",
+    "/blog/bread-circuses/"
+   ],
+   [
+    "The Joy of (Baking) Soda During the early years of European settlement of the Americas, settlers and some groups of … Feb. 8, 2019 by Lightnin' Hopkins, Roberta Johnson",
+    "/blog/joy-baking-soda/"
+   ],
+   [
+    "The Greatest Thing Since Sliced Bread Sandwich bread (also referred to as sandwich loaf) is bread that is prepared specifically to … Feb. 2, 2019 by Roberta Johnson, Lightnin' Hopkins",
+    "/blog/sliced-bread/"
+   ],
+   [
+    "Tracking Wild Yeast Yeasts, with their single-celled growth habit, can be contrasted with molds, which grow hyphae. Fungal … Jan. 12, 2019 by Roberta Johnson",
+    "/blog/wild-yeast/"
+   ]
+  ]
+ },
+ "/blog/tags/yeast/": {
+  "status": 200,
+  "texts": [
+   "The Wagtail Bakery",
+   "Toggle navigation",
+   "Breads",
+   "Locations",
+   "Blog",
+   "Gallery",
+   "Contact Us",
+   "About",
+   "Viewing all blog posts by",
+   "yeast",
+   "Tracking Wild Yeast",
+   "Yeasts, with their single-celled growth habit, can be contrasted with molds, which grow hyphae. Fungal …",
+   "Jan. 12, 2019 by Roberta Johnson",
+   "Bread and Circuses",
+   "Baking is a method of cooking food that uses prolonged dry heat, normally in an …",
+   "Feb. 14, 2019 by Olivia Ava",
+   "The Joy of (Baking) Soda",
+   "During the early years of European settlement of the Americas, settlers and some groups of …",
+   "Feb. 8, 2019 by Lightnin' Hopkins, Roberta Johnson",
+   "Copyright",
+   "The Wagtail Bakery",
+   ", 2019. All rights reserved.",
+   "\"If you read a lot you're well read / If you eat a lot you're well bread.\""
+  ],
+  "links": [
+   [
+    "The Wagtail Bakery",
+    "/"
+   ],
+   [
+    "Breads",
+    "/breads/"
+   ],
+   [
+    "Locations",
+    "/locations/"
+   ],
+   [
+    "Blog",
+    "/blog/"
+   ],
+   [
+    "Gallery",
+    "/gallery/"
+   ],
+   [
+    "Contact Us",
+    "/contact-us/"
+   ],
+   [
+    "About",
+    "/about/"
+   ],
+   [
+    "Tracking Wild Yeast Yeasts, with their single-celled growth habit, can be contrasted with molds, which grow hyphae. Fungal … Jan. 12, 2019 by Roberta Johnson",
+    "/blog/wild-yeast/"
+   ],
+   [
+    "Bread and Circuses Baking is a method of cooking food that uses prolonged dry heat, normally in an … Feb. 14, 2019 by Olivia Ava",
+    "/blog/bread-circuses/"
+   ],
+   [
+    "The Joy of (Baking) Soda During the early years of European settlement of the Americas, settlers and some groups of … Feb. 8, 2019 by Lightnin' Hopkins, Roberta Johnson",
+    "/blog/joy-baking-soda/"
+   ]
+  ]
+ },
+ "/breads/": {
+  "status": 200,
+  "texts": [
+   "The Wagtail Bakery",
+   "Toggle navigation",
+   "Breads",
+   "Locations",
+   "Blog",
+   "Gallery",
+   "Contact Us",
+   "About",
+   "Home",
+   "Breads",
+   "Breads",
+   "We feature outlandishly delicious breads sourced from every continent (except Antarctica)",
+   "Bolani",
+   "Origin",
+   "Afghanistan",
+   "Type",
+   "Flatbread",
+   "Black bread",
+   "Origin",
+   "Scandinavia",
+   "Type",
+   "Rye bread",
+   "Bhakri",
+   "Origin",
+   "India Pakistan",
+   "Type",
+   "Unleavened Flatbread",
+   "Bazin",
+   "Origin",
+   "Libya",
+   "Type",
+   "Unleavened bread",
+   "Bammy",
+   "Origin",
+   "Jamaica",
+   "Type",
+   "Flatbread",
+   "Baguette",
+   "Origin",
+   "France",
+   "Type",
+   "Yeast bread",
+   "Bagel",
+   "Origin",
+   "Polish/Ashkenazi Jewish",
+   "Type",
+   "Yeast bread",
+   "Arepa",
+   "Origin",
+   "South America (Northern)",
+   "Type",
+   "Cornbread",
+   "Appam",
+   "Origin",
+   "India (Kerala) Sri Lanka",
+   "Type",
+   "Varies widely",
+   "Anpan",
+   "Origin",
+   "Japan",
+   "Type",
+   "Sweet bun",
+   "Anadama",
+   "Origin",
+   "United States (New England)",
+   "Type",
+   "Yeast bread",
+   "previous",
+   "1",
+   "(current)",
+   "next",
+   "Copyright",
+   "The Wagtail Bakery",
+   ", 2019. All rights reserved.",
+   "\"If you read a lot you're well read / If you eat a lot you're well bread.\""
+  ],
+  "links": [
+   [
+    "The Wagtail Bakery",
+    "/"
+   ],
+   [
+    "Breads",
+    "/breads/"
+   ],
+   [
+    "Locations",
+    "/locations/"
+   ],
+   [
+    "Blog",
+    "/blog/"
+   ],
+   [
+    "Gallery",
+    "/gallery/"
+   ],
+   [
+    "Contact Us",
+    "/contact-us/"
+   ],
+   [
+    "About",
+    "/about/"
+   ],
+   [
+    "Home",
+    "/"
+   ],
+   [
+    "Bolani Origin Afghanistan Type Flatbread",
+    "/breads/bolani/"
+   ],
+   [
+    "Black bread Origin Scandinavia Type Rye bread",
+    "/breads/black-bread/"
+   ],
+   [
+    "Bhakri Origin India Pakistan Type Unleavened Flatbread",
+    "/breads/bhakri/"
+   ],
+   [
+    "Bazin Origin Libya Type Unleavened bread",
+    "/breads/bazin/"
+   ],
+   [
+    "Bammy Origin Jamaica Type Flatbread",
+    "/breads/bammy/"
+   ],
+   [
+    "Baguette Origin France Type Yeast bread",
+    "/breads/baguette-french-stick-french-bread/"
+   ],
+   [
+    "Bagel Origin Polish/Ashkenazi Jewish Type Yeast bread",
+    "/breads/bagel/"
+   ],
+   [
+    "Arepa Origin South America (Northern) Type Cornbread",
+    "/breads/arepa/"
+   ],
+   [
+    "Appam Origin India (Kerala) Sri Lanka Type Varies widely",
+    "/breads/appam-hoppers/"
+   ],
+   [
+    "Anpan Origin Japan Type Sweet bun",
+    "/breads/anpan/"
+   ],
+   [
+    "Anadama Origin United States (New England) Type Yeast bread",
+    "/breads/anadama-bread/"
+   ]
+  ]
+ },
+ "/breads/anadama-bread/": {
+  "status": 200,
+  "texts": [
+   "The Wagtail Bakery",
+   "Toggle navigation",
+   "Breads",
+   "Locations",
+   "Blog",
+   "Gallery",
+   "Contact Us",
+   "About",
+   "Home",
+   "Breads",
+   "Anadama",
+   "Anadama",
+   "It is not readily agreed exactly when or where the bread originated, except it existed before 1850 in Rockport, Massachusetts. It is thought to have come from the local fishing community, but it may have come through the Finnish community of local stonecutters.",
+   "Origin",
+   "United States (New England)",
+   "Type",
+   "Yeast bread",
+   "Copyright",
+   "The Wagtail Bakery",
+   ", 2019. All rights reserved.",
+   "\"If you read a lot you're well read / If you eat a lot you're well bread.\""
+  ],
+  "links": [
+   [
+    "The Wagtail Bakery",
+    "/"
+   ],
+   [
+    "Breads",
+    "/breads/"
+   ],
+   [
+    "Locations",
+    "/locations/"
+   ],
+   [
+    "Blog",
+    "/blog/"
+   ],
+   [
+    "Gallery",
+    "/gallery/"
+   ],
+   [
+    "Contact Us",
+    "/contact-us/"
+   ],
+   [
+    "About",
+    "/about/"
+   ],
+   [
+    "Home",
+    "/"
+   ],
+   [
+    "Breads",
+    "/breads/"
+   ]
+  ]
+ },
+ "/locations/": {
+  "status": 200,
+  "texts": [
+   "The Wagtail Bakery",
+   "Toggle navigation",
+   "Breads",
+   "Locations",
+   "Blog",
+   "Gallery",
+   "Contact Us",
+   "About",
+   "Home",
+   "Locations",
+   "Locations",
+   "You can find our fine bakeries in friendly cities all over the world.",
+   "Akranes",
+   "Skagabraut 43, 300 Akranes, Iceland",
+   "Map",
+   "Hof",
+   "Hof 2, Lækjarhús, 785 Öræfi, Iceland",
+   "Map",
+   "Höfn",
+   "Hafnarbraut, 780 Höfn í Hornafirði, Iceland",
+   "Map",
+   "Reykjavik",
+   "Laugavegur 36, 101 Reykjavík, Iceland",
+   "Map",
+   "Selfoss",
+   "Eyravegur, 800 Selfoss, Iceland",
+   "Map",
+   "Vik",
+   "Klettsvegi 1, 870 Vík, Iceland",
+   "Map",
+   "Copyright",
+   "The Wagtail Bakery",
+   ", 2019. All rights reserved.",
+   "\"If you read a lot you're well read / If you eat a lot you're well bread.\""
+  ],
+  "links": [
+   [
+    "The Wagtail Bakery",
+    "/"
+   ],
+   [
+    "Breads",
+    "/breads/"
+   ],
+   [
+    "Locations",
+    "/locations/"
+   ],
+   [
+    "Blog",
+    "/blog/"
+   ],
+   [
+    "Gallery",
+    "/gallery/"
+   ],
+   [
+    "Contact Us",
+    "/contact-us/"
+   ],
+   [
+    "About",
+    "/about/"
+   ],
+   [
+    "Home",
+    "/"
+   ],
+   [
+    "Akranes",
+    "/locations/akranes/"
+   ],
+   [
+    "Hof",
+    "/locations/new-york/"
+   ],
+   [
+    "Höfn",
+    "/locations/hofn/"
+   ],
+   [
+    "Reykjavik",
+    "/locations/reykjavik/"
+   ],
+   [
+    "Selfoss",
+    "/locations/wellington/"
+   ],
+   [
+    "Vik",
+    "/locations/london/"
+   ]
+  ]
+ },
+ "/locations/new-york/": {
+  "status": 200,
+  "texts": [
+   "The Wagtail Bakery",
+   "Toggle navigation",
+   "Breads",
+   "Locations",
+   "Blog",
+   "Gallery",
+   "Contact Us",
+   "About",
+   "Home",
+   "Locations",
+   "Hof",
+   "Hof",
+   "This location is currently open",
+   "Pie gingerbread cake caramels chocolate cake tiramisu wafer. Gummi bears chupa chups chocolate. Topping chupa chups bonbon cake pie caramels. Pie gingerbread cake caramels chocolate cake tiramisu wafer.",
+   "Opening hours",
+   "MON",
+   ":",
+   "8 a.m. - 6 p.m.",
+   "TUES",
+   ":",
+   "8 a.m. - 8 p.m.",
+   "WED",
+   ":",
+   "8 a.m. - 8 p.m.",
+   "THUR",
+   ":",
+   "8 a.m. - 5 p.m.",
+   "FRI",
+   ":",
+   "8 a.m. - 5 p.m.",
+   "SAT",
+   ":",
+   "Closed",
+   "SUN",
+   ":",
+   "Closed",
+   "Address",
+   "Hof 2,",
+   "Lækjarhús,",
+   "785 Öræfi,",
+   "Iceland",
+   "Chocolate bar I love marzipan chupa chups soufflé chocolate bar. Biscuit caramels lollipop cookie. Macaroon I love tart pudding topping I love. Jujubes macaroon gummies pudding icing cake pastry. Candy canes candy chocolate cake I love chocolate carrot cake halvah. I love croissant I love donut. Chocolate sweet chocolate cake cotton candy soufflé caramels pie tiramisu I love. Lemon drops topping caramels. Pudding candy cotton candy gingerbread jelly beans jelly-o tiramisu cotton candy soufflé. Cake bear claw cupcake pastry gummi bears cake.",
+   "Never say no to more",
+   "Muffin wafer chocolate cake bonbon icing chupa chups cupcake. Pudding dragée soufflé icing caramels chupa chups sweet muffin. Pastry fruitcake pastry dessert chupa chups. Sugar plum wafer chupa chups tootsie roll candy chocolate bar soufflé sesame snaps jelly-o. Dessert macaroon jelly fruitcake jujubes marshmallow cake. Gummies soufflé cotton candy candy pastry powder topping muffin cotton candy. I love jelly beans I love I love chocolate cake fruitcake oat cake dragée dessert.",
+   "Chupa chups marzipan pie caramels cotton candy jelly-o. Pie sweet cake soufflé apple pie cake. Chocolate cake chupa chups bear claw cotton candy. I love marshmallow chocolate sweet I love. Dragée donut cotton candy jujubes ice cream. Marshmallow gummies gingerbread marzipan. Caramels tootsie roll cake. Macaroon chocolate liquorice ice cream. Candy biscuit chupa chups chocolate cake cake danish. Sesame snaps I love macaroon cupcake bear claw chocolate cake I love candy canes.",
+   "Copyright",
+   "The Wagtail Bakery",
+   ", 2019. All rights reserved.",
+   "\"If you read a lot you're well read / If you eat a lot you're well bread.\""
+  ],
+  "links": [
+   [
+    "The Wagtail Bakery",
+    "/"
+   ],
+   [
+    "Breads",
+    "/breads/"
+   ],
+   [
+    "Locations",
+    "/locations/"
+   ],
+   [
+    "Blog",
+    "/blog/"
+   ],
+   [
+    "Gallery",
+    "/gallery/"
+   ],
+   [
+    "Contact Us",
+    "/contact-us/"
+   ],
+   [
+    "About",
+    "/about/"
+   ],
+   [
+    "Home",
+    "/"
+   ],
+   [
+    "Locations",
+    "/locations/"
+   ]
+  ]
+ },
+ "/search/?q=bread": {
+  "status": 200,
+  "texts": [
+   "The Wagtail Bakery",
+   "Toggle navigation",
+   "Breads",
+   "Locations",
+   "Blog",
+   "Gallery",
+   "Contact Us",
+   "About",
+   "Search results",
+   "You searched for “bread”",
+   "Bread",
+   "Bagel",
+   "Bread",
+   "Black bread",
+   "Blog post:",
+   "Bread and Circuses",
+   "Blog post:",
+   "The Great Icelandic Baking Show",
+   "Blog post:",
+   "The Joy of (Baking) Soda",
+   "Blog post:",
+   "The Greatest Thing Since Sliced Bread",
+   "Copyright",
+   "The Wagtail Bakery",
+   ", 2019. All rights reserved.",
+   "\"If you read a lot you're well read / If you eat a lot you're well bread.\""
+  ],
+  "links": [
+   [
+    "The Wagtail Bakery",
+    "/"
+   ],
+   [
+    "Breads",
+    "/breads/"
+   ],
+   [
+    "Locations",
+    "/locations/"
+   ],
+   [
+    "Blog",
+    "/blog/"
+   ],
+   [
+    "Gallery",
+    "/gallery/"
+   ],
+   [
+    "Contact Us",
+    "/contact-us/"
+   ],
+   [
+    "About",
+    "/about/"
+   ],
+   [
+    "Bagel",
+    "/breads/bagel/"
+   ],
+   [
+    "Black bread",
+    "/breads/black-bread/"
+   ],
+   [
+    "Bread and Circuses",
+    "/blog/bread-circuses/"
+   ],
+   [
+    "The Great Icelandic Baking Show",
+    "/blog/icelandic-baking/"
+   ],
+   [
+    "The Joy of (Baking) Soda",
+    "/blog/joy-baking-soda/"
+   ],
+   [
+    "The Greatest Thing Since Sliced Bread",
+    "/blog/sliced-bread/"
+   ]
+  ]
+ },
+ "/search/?q=reykjavik": {
+  "status": 200,
+  "texts": [
+   "The Wagtail Bakery",
+   "Toggle navigation",
+   "Breads",
+   "Locations",
+   "Blog",
+   "Gallery",
+   "Contact Us",
+   "About",
+   "Search results",
+   "You searched for “reykjavik”",
+   "Location:",
+   "Reykjavik",
+   "Copyright",
+   "The Wagtail Bakery",
+   ", 2019. All rights reserved.",
+   "\"If you read a lot you're well read / If you eat a lot you're well bread.\""
+  ],
+  "links": [
+   [
+    "The Wagtail Bakery",
+    "/"
+   ],
+   [
+    "Breads",
+    "/breads/"
+   ],
+   [
+    "Locations",
+    "/locations/"
+   ],
+   [
+    "Blog",
+    "/blog/"
+   ],
+   [
+    "Gallery",
+    "/gallery/"
+   ],
+   [
+    "Contact Us",
+    "/contact-us/"
+   ],
+   [
+    "About",
+    "/about/"
+   ],
+   [
+    "Reykjavik",
+    "/locations/reykjavik/"
+   ]
+  ]
+ },
+ "/contact-us/": {
+  "status": 200,
+  "texts": [
+   "The Wagtail Bakery",
+   "Toggle navigation",
+   "Breads",
+   "Locations",
+   "Blog",
+   "Gallery",
+   "Contact Us",
+   "About",
+   "Home",
+   "Contact Us",
+   "Contact Us",
+   "We'd love to hear from you! Drop us a line to let us know what you liked or didn't like about your recent store visit, or if you have comments or questions about this site.",
+   "This form is for demo purposes only - email goes nowhere. Developers: Edit the \"To Address\" field in the Form object in the Wagtail admin, and see the Email notes in the project readme to make your instance send live email.",
+   "Subject",
+   "*",
+   "Your Name",
+   "*",
+   "Your Email",
+   "*",
+   "Purpose",
+   "*",
+   "Comment",
+   "Question",
+   "Feedback",
+   "Body",
+   "*",
+   "What's on your mind?",
+   "Copyright",
+   "The Wagtail Bakery",
+   ", 2019. All rights reserved.",
+   "\"If you read a lot you're well read / If you eat a lot you're well bread.\""
+  ],
+  "links": [
+   [
+    "The Wagtail Bakery",
+    "/"
+   ],
+   [
+    "Breads",
+    "/breads/"
+   ],
+   [
+    "Locations",
+    "/locations/"
+   ],
+   [
+    "Blog",
+    "/blog/"
+   ],
+   [
+    "Gallery",
+    "/gallery/"
+   ],
+   [
+    "Contact Us",
+    "/contact-us/"
+   ],
+   [
+    "About",
+    "/about/"
+   ],
+   [
+    "Home",
+    "/"
+   ]
+  ]
+ },
+ "/gallery/": {
+  "status": 200,
+  "texts": [
+   "The Wagtail Bakery",
+   "Toggle navigation",
+   "Breads",
+   "Locations",
+   "Blog",
+   "Gallery",
+   "Contact Us",
+   "About",
+   "Home",
+   "Gallery",
+   "Gallery",
+   "Some of our best-baked images, from around the world.",
+   "Breads 1",
+   "Breads 2",
+   "Breads 3",
+   "Breads 4",
+   "Breads 5",
+   "Breads 6",
+   "Yeast",
+   "Bedouins",
+   "Ølandshvedebrød",
+   "Soda Bread",
+   "Sandwich Bread",
+   "Copyright",
+   "The Wagtail Bakery",
+   ", 2019. All rights reserved.",
+   "\"If you read a lot you're well read / If you eat a lot you're well bread.\""
+  ],
+  "links": [
+   [
+    "The Wagtail Bakery",
+    "/"
+   ],
+   [
+    "Breads",
+    "/breads/"
+   ],
+   [
+    "Locations",
+    "/locations/"
+   ],
+   [
+    "Blog",
+    "/blog/"
+   ],
+   [
+    "Gallery",
+    "/gallery/"
+   ],
+   [
+    "Contact Us",
+    "/contact-us/"
+   ],
+   [
+    "About",
+    "/about/"
+   ],
+   [
+    "Home",
+    "/"
+   ]
+  ]
+ },
+ "/about/": {
+  "status": 200,
+  "texts": [
+   "The Wagtail Bakery",
+   "Toggle navigation",
+   "Breads",
+   "Locations",
+   "Blog",
+   "Gallery",
+   "Contact Us",
+   "About",
+   "Home",
+   "About",
+   "About",
+   "Welcome to the Wagtail Demo Site!",
+   "If you've gotten this far, congratulations - you're running an instance of a killer content management system written for and on top of Django,",
+   "the framework for perfectionists with deadlines.",
+   "What does Wagtail get you that Django alone does not?",
+   "Focus on content creators/managers, rather than developers (but developer-friendly!)",
+   "\"Page-centric\" content modeling",
+   "Beautiful, modern, intuitive user interface optimized for content people",
+   "Super-powerful hierarchical content management (\"content trees\")",
+   "User- and group-based permissions system attached to content hierarchies",
+   "Flexible image resizing with a ton of image display helpers",
+   "Innovative \"",
+   "StreamFields",
+   "\" as an alternative to traditional \"anything goes\" rich text fields",
+   "Intuitive choosers for embedded Pages, Images, Documents and other content",
+   "Native integration with ElasticSearch to help you build powerful search features",
+   "Template tags to help create image renditions, smart links, and to navigate content trees",
+   "If you're new to Wagtail, there are two primary paths to learning:",
+   "The source code that powers this demo site",
+   "The official",
+   "tutorial",
+   "Copyright",
+   "The Wagtail Bakery",
+   ", 2019. All rights reserved.",
+   "\"If you read a lot you're well read / If you eat a lot you're well bread.\""
+  ],
+  "links": [
+   [
+    "The Wagtail Bakery",
+    "/"
+   ],
+   [
+    "Breads",
+    "/breads/"
+   ],
+   [
+    "Locations",
+    "/locations/"
+   ],
+   [
+    "Blog",
+    "/blog/"
+   ],
+   [
+    "Gallery",
+    "/gallery/"
+   ],
+   [
+    "Contact Us",
+    "/contact-us/"
+   ],
+   [
+    "About",
+    "/about/"
+   ],
+   [
+    "Home",
+    "/"
+   ]
+  ]
+ },
+ "/no-such-page/": {
+  "status": 404,
+  "texts": [
+   "The Wagtail Bakery",
+   "Toggle navigation",
+   "Breads",
+   "Locations",
+   "Blog",
+   "Gallery",
+   "Contact Us",
+   "About",
+   "Page not found",
+   "Sorry, this page could not be found.",
+   "Copyright",
+   "The Wagtail Bakery",
+   ", 2019. All rights reserved.",
+   "\"If you read a lot you're well read / If you eat a lot you're well bread.\""
+  ],
+  "links": [
+   [
+    "The Wagtail Bakery",
+    "/"
+   ],
+   [
+    "Breads",
+    "/breads/"
+   ],
+   [
+    "Locations",
+    "/locations/"
+   ],
+   [
+    "Blog",
+    "/blog/"
+   ],
+   [
+    "Gallery",
+    "/gallery/"
+   ],
+   [
+    "Contact Us",
+    "/contact-us/"
+   ],
+   [
+    "About",
+    "/about/"
+   ]
+  ]
+ }
+}

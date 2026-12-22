@@ -1,0 +1,5 @@
+{
+ "toggle_label": "Mobile menu",
+ "toggle_target": "#main-navigation",
+ "nav_id": "main-navigation"
+}
