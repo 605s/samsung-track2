@@ -48,10 +48,14 @@ class Product(models.Model):
     def __str__(self):
         return self.name
 
+    # 목록처럼 여러 상품을 한 번에 그릴 때는 뷰가 아래 값을 미리 읽어 붙인다(catalog/views.py product_list).
+    # 붙어 있으면 그 값을 쓰고, 없으면(상품 상세처럼 한 개만 볼 때) 지금처럼 그 상품만 조회한다.
+
     @property
     def ingredient_names(self):
         """재료 이름을 가나다순으로 최대 3개, 나머지는 '외 N개'로 줄인다. (요구사항 R3)"""
-        names = [i.name for i in self.ingredients.order_by("name")]
+        # .all()은 미리 읽은 재료(prefetch)가 있으면 쿼리 없이 그것을 쓴다. 정렬은 여기서 한다.
+        names = sorted(i.name for i in self.ingredients.all())
         if len(names) <= 3:
             return ", ".join(names)
         return f"{', '.join(names[:3])} 외 {len(names) - 3}개"
@@ -59,17 +63,23 @@ class Product(models.Model):
     @property
     def stock_total(self):
         """영업 중인 매장의 재고만 더한다. 휴업 매장 재고는 팔 수 없으므로 빼야 한다. (요구사항 R4)"""
+        if hasattr(self, "open_stock_total"):
+            return self.open_stock_total or 0
         total = self.stocks.filter(store__is_open=True).aggregate(total=Sum("quantity"))["total"]
         return total or 0
 
     @property
     def rating_summary(self):
         """숨김 리뷰를 뺀 평균 별점을 소수 첫째 자리까지(둘째 자리에서 반올림) 보여 준다. (요구사항 R5)"""
-        agg = self.reviews.filter(is_hidden=False).aggregate(total=Sum("rating"), count=Count("id"))
-        if not agg["count"]:
+        if hasattr(self, "visible_review_count"):
+            total, count = self.visible_review_total, self.visible_review_count
+        else:
+            agg = self.reviews.filter(is_hidden=False).aggregate(total=Sum("rating"), count=Count("id"))
+            total, count = agg["total"], agg["count"]
+        if not count:
             return "리뷰 없음"
-        average = (Decimal(agg["total"]) / Decimal(agg["count"])).quantize(Decimal("0.1"), rounding=ROUND_HALF_UP)
-        return f"{average} ({agg['count']})"
+        average = (Decimal(total) / Decimal(count)).quantize(Decimal("0.1"), rounding=ROUND_HALF_UP)
+        return f"{average} ({count})"
 
 
 class Stock(models.Model):
